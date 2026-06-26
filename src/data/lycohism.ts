@@ -5,13 +5,13 @@
 
 export const site = {
   name: "Lycohism",
-  version: "v0.9.33-ALPHA",
+  version: "v1.0.0-BETA",
   tagline: "原版生存，多了一層會回應你的自然魔法",
   subtitle:
     "Lycohism 是一個 Paper 伺服器端插件。不用裝客戶端 Mod，只要照常砍樹、挖礦、蓋家，就會慢慢遇見晨露、雨息、月露、風痕、地脈砂，並把它們轉化成工具、設施、輝能網路與遠征進度。",
   description:
     "Lycohism 是 Minecraft Paper 伺服器端生存擴充。不用客戶端 Mod，在原版生存中加入自然現象、生活工具、基地成長、日月輝能、遠征與 BOSS。",
-  alphaNote: "目前仍是 ALPHA，數值與內容會快速調整。",
+  alphaNote: "目前是 BETA，核心功能已穩定，細節仍持續調整。",
 } as const;
 
 export const siteEn = {
@@ -20,7 +20,7 @@ export const siteEn = {
     "Lycohism is a Paper server-side plugin. No client mods needed — just chop wood, mine, and build as usual, and you will slowly encounter morning dew, rain breath, moon dew, wind traces, and leyline sand, transforming them into tools, facilities, radiance networks, and expedition milestones.",
   description:
     "Lycohism is a Minecraft Paper server-side survival expansion. No client mods needed — adds natural phenomena, life tools, base growth, solar/lunar radiance, expeditions, and bosses to vanilla survival.",
-  alphaNote: "Still in ALPHA — values and content will change rapidly.",
+  alphaNote: "Now in BETA — core features are stable, details still being refined.",
 } as const;
 
 export const links = {
@@ -844,9 +844,9 @@ export const tutorialSteps: TutorialStep[] = [
     id: "reminders",
     title: "小提醒與常用指令",
     titleEn: "Reminders and common commands",
-    body: "/lyco help 列指令、/lyco progress 直接開調律之路。設施也能用 /lyco workshop|study|greenhouse 開。這還是 ALPHA，卡住通常不是你的問題。",
+    body: "/lyco help 列指令、/lyco progress 直接開調律之路。設施也能用 /lyco workshop|study|greenhouse 開。這是 BETA，核心功能都在，卡住歡迎回報。",
     bodyEn:
-      "/lyco help lists commands; /lyco progress opens Tuning Path. Facilities also open via /lyco workshop|study|greenhouse. Still ALPHA — if stuck, it is usually not your fault.",
+      "/lyco help lists commands; /lyco progress opens Tuning Path. Facilities also open via /lyco workshop|study|greenhouse. Now in BETA — core features are all in; if stuck, feel free to report.",
   },
 ];
 
