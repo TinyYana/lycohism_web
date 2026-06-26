@@ -1,0 +1,77 @@
+---
+import { phenomena, type Phenomenon } from '../data/lycohism';
+
+const groupLabels: Record<Phenomenon['group'], { zh: string; en: string }> = {
+  main:       { zh: '主世界',   en: 'Overworld' },
+  nether:     { zh: '地獄',     en: 'Nether' },
+  expedition: { zh: '遠征專屬', en: 'Expedition' },
+  boss:       { zh: 'BOSS',     en: 'BOSS' },
+};
+const groupTints: Record<Phenomenon['group'], string> = {
+  main:       'var(--dew)',
+  nether:     'var(--sun)',
+  expedition: 'var(--moon)',
+  boss:       'var(--eclipse)',
+};
+---
+<div class="grid grid-3">
+  {phenomena.map((p) => (
+    <article class="card phen" data-reveal style={`--tint:${groupTints[p.group]}`}>
+      <div class="top">
+        <span class="swatch" aria-hidden="true"></span>
+        <h3>
+          <span class="lang-zh">{p.name}</span>
+          <span class="lang-en">{p.nameEn}</span>
+        </h3>
+        <span class="tag">
+          <span class="lang-zh">{groupLabels[p.group].zh}</span>
+          <span class="lang-en">{groupLabels[p.group].en}</span>
+        </span>
+      </div>
+      <dl>
+        <dt><span class="lang-zh">取得</span><span class="lang-en">Source</span></dt>
+        <dd>
+          <span class="lang-zh">{p.source}</span>
+          <span class="lang-en">{p.sourceEn}</span>
+        </dd>
+        <dt><span class="lang-zh">用途</span><span class="lang-en">Use</span></dt>
+        <dd>
+          <span class="lang-zh">{p.use}</span>
+          <span class="lang-en">{p.useEn}</span>
+        </dd>
+      </dl>
+    </article>
+  ))}
+</div>
+
+<style>
+  .phen { display: flex; flex-direction: column; gap: 0.7rem; }
+  .top { display: flex; align-items: center; gap: 0.55rem; }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--tint);
+    box-shadow: 0 0 10px -2px var(--tint);
+    flex-shrink: 0;
+  }
+  h3 { margin: 0; font-size: 1.02rem; color: var(--text); }
+  .tag {
+    margin-left: auto;
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    white-space: nowrap;
+  }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.8rem; }
+  dt {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    font-family: var(--mono);
+    padding-top: 0.1rem;
+  }
+  dd { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
+</style>

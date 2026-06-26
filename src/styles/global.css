@@ -1,0 +1,211 @@
+/* Lycohism — 全站基礎樣式與設計 token。
+   自然魔法 / 晨露 / 月光 / 苔蘚 / 石材 / 輝能 / 遠征。
+   深色背景、低飽和自然色、半透明玻璃卡片、細線微光。 */
+
+:root {
+  /* 深色背景：夜晚、深藍、深紫、墨綠 */
+  --bg: #0b1118;
+  --bg-2: #0e1620;
+  --bg-3: #121d29;
+  --bg-night: #0a0f1a;
+
+  /* 主色 */
+  --dew: #7fd6c4;        /* 晨露青 */
+  --moon: #8fb6e8;       /* 月光藍 */
+  --moss: #8fb96b;       /* 苔蘚綠 */
+
+  /* 強調色 */
+  --sun: #e8c668;        /* 日輝金 */
+  --eclipse: #b08fe0;    /* 蝕輝紫 */
+
+  /* 文字 */
+  --text: #e8eef2;       /* 偏白 */
+  --text-soft: #aebac6;  /* 低飽和灰白 */
+  --text-faint: #6f7d8a;
+
+  /* 卡片 / 邊框：半透明、細線、微光 */
+  --card: rgba(255, 255, 255, 0.035);
+  --card-hover: rgba(255, 255, 255, 0.06);
+  --border: rgba(180, 210, 230, 0.12);
+  --border-glow: rgba(127, 214, 196, 0.35);
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --maxw: 1080px;
+  --gap: clamp(1rem, 2.5vw, 1.75rem);
+
+  --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background-color: var(--bg);
+  /* 夜空 + 苔石的柔和漸層光暈，不放任何 Minecraft 素材，純 CSS */
+  background-image:
+    radial-gradient(1100px 600px at 78% -8%, rgba(143, 182, 232, 0.10), transparent 60%),
+    radial-gradient(900px 520px at 12% 4%, rgba(176, 143, 224, 0.08), transparent 55%),
+    radial-gradient(800px 700px at 50% 108%, rgba(143, 185, 107, 0.07), transparent 60%);
+  background-attachment: fixed;
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 1em; color: var(--text-soft); }
+
+a {
+  color: var(--dew);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+a:hover { color: var(--moon); }
+
+:focus-visible {
+  outline: 2px solid var(--dew);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ── Layout helpers ─────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2rem);
+}
+
+.section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.muted { color: var(--text-faint); }
+.small { font-size: 0.85rem; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
+  background: var(--card-hover);
+  color: var(--text);
+  box-shadow: 0 8px 28px -16px rgba(127, 214, 196, 0.6);
+}
+.btn-primary {
+  background: linear-gradient(135deg, rgba(127, 214, 196, 0.22), rgba(143, 182, 232, 0.18));
+  border-color: var(--border-glow);
+  color: #eafff8;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(127, 214, 196, 0.32), rgba(143, 182, 232, 0.26));
+  color: #eafff8;
+}
+
+/* ── Cards (glass) ──────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-glow);
+  background: var(--card-hover);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 860px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ── Code / mono ────────────────────────────────────────────── */
+code, pre, .mono { font-family: var(--mono); }
+pre {
+  background: var(--bg-night);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  color: var(--dew);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+:not(pre) > code {
+  background: rgba(143, 182, 232, 0.12);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.12em 0.45em;
+  font-size: 0.85em;
+  color: var(--moon);
+}
+
+/* ── Bilingual lang toggle ──────────────────────────────────── */
+/* 預設 zh；切換後由 Layout script 在 <html> 掛 data-lang="en" */
+[data-lang="en"] .lang-zh { display: none; }
+[data-lang="zh"] .lang-en { display: none; }
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scroll reveal（柔和淡入；reduced-motion 下停用）─────────── */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

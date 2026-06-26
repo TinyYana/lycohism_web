@@ -1,0 +1,47 @@
+---
+import { site, links } from '../data/lycohism';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <p class="brand">Lycohism</p>
+        <p class="small muted">Minecraft Paper 伺服器端生存擴充。不用客戶端 Mod，在原版生存中加入自然現象、生活工具、基地成長、日月輝能、遠征與 BOSS。</p>
+        <p class="small muted">{site.version}　·　ALPHA</p>
+      </div>
+      <nav class="links" aria-label="頁尾導覽">
+        <a href="/features">功能總覽</a>
+        <a href="/tutorial">玩法教學</a>
+        <a href="/download">下載</a>
+        <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href={links.releases} target="_blank" rel="noopener noreferrer">Releases ↗</a>
+      </nav>
+    </div>
+    <p class="small muted bottom">
+      © {year} TinyYana · 採 TinyYana Universal Software License v1.0 · 非官方 Minecraft 內容，與 Mojang／Microsoft 無關。
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+    margin-top: 2rem;
+    background: rgba(10, 15, 26, 0.4);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+  }
+  .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); margin-bottom: 0.4rem; }
+  .links { display: flex; flex-direction: column; gap: 0.5rem; }
+  .links a { color: var(--text-soft); font-size: 0.92rem; }
+  .links a:hover { color: var(--dew); }
+  .bottom { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  @media (max-width: 640px) {
+    .cols { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

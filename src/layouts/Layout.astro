@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/lycohism';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = `${title}｜${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://tinyyana.com').href;
+---
+
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/icon.png" sizes="512x512" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- 語言偏好即時套用，避免 FOUC -->
+    <script is:inline>
+      (function() {
+        var lang = new URLSearchParams(window.location.search).get('lang') ||
+                   (typeof localStorage !== 'undefined' && localStorage.getItem('lyco-lang')) ||
+                   'zh';
+        document.documentElement.setAttribute('data-lang', lang);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      // ── Scroll reveal ─────────────────────────────────────────────
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('[data-reveal]');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+
+      // ── Bilingual toggle ──────────────────────────────────────────
+      const htmlEl = document.documentElement;
+
+      function applyLang(lang: string) {
+        htmlEl.setAttribute('data-lang', lang);
+        localStorage.setItem('lyco-lang', lang);
+        const url = new URL(window.location.href);
+        if (lang === 'en') { url.searchParams.set('lang', 'en'); }
+        else { url.searchParams.delete('lang'); }
+        history.replaceState(null, '', url);
+      }
+
+      const initLang =
+        new URLSearchParams(window.location.search).get('lang') ||
+        localStorage.getItem('lyco-lang') ||
+        'zh';
+      applyLang(initLang);
+
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as Element).closest('[data-lang-toggle]');
+        if (!btn) return;
+        applyLang(htmlEl.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+      });
+    </script>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: 0.75rem;
+        top: -3rem;
+        background: var(--bg-3);
+        border: 1px solid var(--border-glow);
+        color: var(--text);
+        padding: 0.5rem 0.9rem;
+        border-radius: var(--radius-sm);
+        z-index: 100;
+        transition: top 0.18s ease;
+      }
+      .skip-link:focus { top: 0.75rem; }
+      main { min-height: 60vh; }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+# Cloudflare Workers — Static Assets deploy for the Astro static build.
+#
+#   Deploy:        pnpm run deploy        (astro build → wrangler deploy)
+#   Local preview: pnpm run preview:cf    (astro build → wrangler dev)
+#
+# First time: `pnpm dlx wrangler login` (or `npx wrangler login`) to auth your
+# Cloudflare account. After deploy, set a custom domain in the Cloudflare
+# dashboard (Workers & Pages → this Worker → Settings → Domains & Routes).
+
+name = "lycohism-web"
+compatibility_date = "2026-06-26"
+
+# 純靜態站：直接把 `astro build` 產生的 dist/ 當靜態資源服務，不需要 Worker script。
+[assets]
+directory = "./dist"
+# Astro 以目錄格式輸出（/download/index.html）→ 自動處理乾淨網址與尾斜線。
+html_handling = "auto-trailing-slash"
+# 找不到的路徑回傳自製 404 頁（dist/404.html，由 src/pages/404.astro 產生）。
+not_found_handling = "404-page"

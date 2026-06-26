@@ -1,0 +1,57 @@
+---
+import { facilities } from '../data/lycohism';
+---
+<div class="grid grid-3">
+  {facilities.map((f) => (
+    <article class="card facility" data-reveal>
+      <header class="fh">
+        <h3>
+          <span class="lang-zh">{f.name}</span>
+          <span class="lang-en">{f.nameEn}</span>
+        </h3>
+        <span class="block-hint">
+          <span class="lang-zh">潛行＋空手＋右鍵 · {f.block}</span>
+          <span class="lang-en">Sneak + Empty Hand + Right-click · {f.blockEn}</span>
+        </span>
+      </header>
+      <ul>
+        {f.levels.map((lv, i) => (
+          <li>
+            <span class="lang-zh">{lv}</span>
+            <span class="lang-en">{f.levelsEn[i]}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</div>
+
+<style>
+  .facility { display: flex; flex-direction: column; gap: 0.9rem; }
+  .fh { display: flex; flex-direction: column; gap: 0.25rem; }
+  h3 { margin: 0; font-size: 1.15rem; color: var(--text); }
+  .block-hint {
+    font-size: 0.74rem;
+    font-family: var(--mono);
+    color: var(--dew);
+    opacity: 0.85;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  li {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--border);
+    line-height: 1.55;
+  }
+  li:first-child { border-left-color: var(--dew); }
+  li:nth-child(2) { border-left-color: var(--moon); }
+  li:nth-child(3) { border-left-color: var(--eclipse); }
+</style>

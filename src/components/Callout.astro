@@ -1,0 +1,49 @@
+---
+// 醒目提示卡。tone 控制色調。title / kbd 可用 props（純文字）或具名 slot（雙語）。
+interface Props {
+  tone?: 'dew' | 'sun' | 'eclipse' | 'moon';
+  title?: string;
+  kbd?: string; // 顯眼的操作提示，例如「潛行 + 空手 + 右鍵」
+}
+const { tone = 'dew', title, kbd } = Astro.props;
+const tints: Record<string, string> = {
+  dew: 'var(--dew)',
+  sun: 'var(--sun)',
+  eclipse: 'var(--eclipse)',
+  moon: 'var(--moon)',
+};
+const tint = tints[tone];
+const hasTitleSlot = Astro.slots.has('title');
+const hasKbdSlot = Astro.slots.has('kbd');
+---
+<aside class="callout" data-reveal style={`--tint:${tint}`} role="note">
+  {hasTitleSlot ? <p class="ct-title"><slot name="title" /></p> : title && <p class="ct-title">{title}</p>}
+  {hasKbdSlot ? <p class="kbd"><slot name="kbd" /></p> : kbd && <p class="kbd">{kbd}</p>}
+  <div class="ct-body"><slot /></div>
+</aside>
+
+<style>
+  .callout {
+    border: 1px solid color-mix(in srgb, var(--tint) 38%, transparent);
+    background: color-mix(in srgb, var(--tint) 8%, var(--card));
+    border-left: 3px solid var(--tint);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+  .ct-title {
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
+  .kbd {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 700;
+    color: var(--tint);
+    letter-spacing: 0.04em;
+    margin: 0 0 0.5rem;
+  }
+  .ct-body :global(p:last-child) { margin-bottom: 0; }
+  .ct-body { color: var(--text-soft); font-size: 0.95rem; }
+</style>

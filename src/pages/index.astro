@@ -1,0 +1,293 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import GameplayLoop from '../components/GameplayLoop.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Callout from '../components/Callout.astro';
+import { site, links, sellingPoints, coreLoop, coreLoopEn, screenshots, featureSummary } from '../data/lycohism';
+---
+<Layout title="原版生存的自然魔法擴充 / Natural Magic for Vanilla Survival" description={site.description}>
+  <Hero />
+
+  <!-- 核心賣點：輕量列表，不做卡片 -->
+  <section class="section container">
+    <ul class="feature-list" role="list">
+      {sellingPoints.map((s) => (
+        <li class="feature-item" data-reveal>
+          <span class="fi-dot" style={`--tint:var(--${s.icon === 'server' ? 'moon' : s.icon === 'dew' ? 'dew' : s.icon === 'tools' ? 'moss' : 'sun'})`} aria-hidden="true"></span>
+          <div class="fi-text">
+            <h3>
+              <span class="lang-zh">{s.title}</span>
+              <span class="lang-en">{s.titleEn}</span>
+            </h3>
+            <p>
+              <span class="lang-zh">{s.body}</span>
+              <span class="lang-en">{s.bodyEn}</span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 核心循環 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Core Loop">
+      <span slot="title"><span class="lang-zh">核心循環</span><span class="lang-en">Core Loop</span></span>
+      <p>
+        <span class="lang-zh">每次上線都能完成一個小推進，由「調律之路」給你下一步。</span>
+        <span class="lang-en">Every session moves you forward. The Tuning Path tells you what's next.</span>
+      </p>
+    </SectionHeading>
+    <div class="lang-zh"><GameplayLoop steps={coreLoop} /></div>
+    <div class="lang-en"><GameplayLoop steps={coreLoopEn} /></div>
+  </section>
+
+  <!-- 新手卡關提示 -->
+  <section class="section container">
+    <Callout tone="dew">
+      <span slot="title">
+        <span class="lang-zh">新手最容易卡住的地方</span>
+        <span class="lang-en">Where new players get stuck most</span>
+      </span>
+      <span slot="kbd">
+        <span class="lang-zh">潛行 + 空手 + 右鍵</span>
+        <span class="lang-en">Sneak + Empty Hand + Right-click</span>
+      </span>
+      <p>
+        <span class="lang-zh">工房對工作台，書房對書架，溫室對花盆。空手是刻意設計，避免跟原版互動衝突。</span>
+        <span class="lang-en">Workshop → Crafting Table, Study → Bookshelf, Greenhouse → Flower Pot. Empty hand is intentional, to avoid conflicting with vanilla interactions.</span>
+      </p>
+    </Callout>
+  </section>
+
+  <!-- 玩法截圖區 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Gallery">
+      <span slot="title"><span class="lang-zh">玩法一覽</span><span class="lang-en">Gallery</span></span>
+    </SectionHeading>
+
+    <!-- 上：2 張大圖 (featured) -->
+    <div class="gallery-featured">
+      {screenshots.slice(0, 2).map((s) => (
+        <figure class={`shot shot-${s.tone} shot-lg`} data-reveal data-screenshot-slot={s.id}>
+          <img src={`/screenshots/${s.file}`} alt={`${s.title} / ${s.titleEn}`} class="shot-img" loading="lazy" decoding="async" />
+          <figcaption>
+            <span class="lang-zh">{s.title}</span>
+            <span class="lang-en">{s.titleEn}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- 下：4 張小圖 -->
+    <div class="gallery-strip">
+      {screenshots.slice(2).map((s) => (
+        <figure class={`shot shot-${s.tone}`} data-reveal data-screenshot-slot={s.id}>
+          <img src={`/screenshots/${s.file}`} alt={`${s.title} / ${s.titleEn}`} class="shot-img" loading="lazy" decoding="async" />
+          <figcaption>
+            <span class="lang-zh">{s.title}</span>
+            <span class="lang-en">{s.titleEn}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- 功能導覽摘要：2-col，border-left 輕量設計 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Overview">
+      <span slot="title"><span class="lang-zh">功能導覽摘要</span><span class="lang-en">Feature Overview</span></span>
+      <p>
+        <span class="lang-zh">想看完整版本？前往 <a href="/features">功能總覽</a>。</span>
+        <span class="lang-en">Full details at <a href="/features">Features</a>.</span>
+      </p>
+    </SectionHeading>
+    <div class="grid grid-2">
+      {featureSummary.map((f) => (
+        <article class="mini" data-reveal>
+          <h3>
+            <span class="lang-zh">{f.title}</span>
+            <span class="lang-en">{f.titleEn}</span>
+          </h3>
+          <p>
+            <span class="lang-zh">{f.body}</span>
+            <span class="lang-en">{f.bodyEn}</span>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 安裝摘要 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Install">
+      <span slot="title"><span class="lang-zh">安裝</span><span class="lang-en">Install</span></span>
+    </SectionHeading>
+    <div class="install">
+      <p>
+        <span class="lang-zh">需要一台 <strong>Paper（Minecraft 26.2）</strong> 伺服器，把一個 <code>.jar</code> 丟進 <code>plugins/</code> 就能跑。完全沒架過伺服器也沒關係——下載頁有從零開始、一步一步的教學。</span>
+        <span class="lang-en">You need a <strong>Paper server for Minecraft 26.2</strong>; drop one <code>.jar</code> into <code>plugins/</code> and it runs. Never set up a server before? The download page has a step-by-step guide from scratch.</span>
+      </p>
+      <p>
+        <a href="/download">
+          <span class="lang-zh">查看完整安裝教學與下載 →</span>
+          <span class="lang-en">Full install guide & download →</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 結尾 CTA -->
+  <section class="section container">
+    <div class="endcta">
+      <h2>
+        <span class="lang-zh">準備好讓自然回應你了嗎？</span>
+        <span class="lang-en">Ready to feel the world respond?</span>
+      </h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn" href={links.releases} target="_blank" rel="noopener noreferrer">Releases ↗</a>
+        <a class="btn" href="/tutorial">
+          <span class="lang-zh">玩法教學</span>
+          <span class="lang-en">Tutorial</span>
+        </a>
+        <a class="btn" href="/features">
+          <span class="lang-zh">功能總覽</span>
+          <span class="lang-en">Features</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ── 核心賣點：輕量列表 ─────────────────────────────────────── */
+  .feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 5vw, 4rem);
+  }
+  @media (max-width: 560px) {
+    .feature-list { grid-template-columns: 1fr; }
+  }
+  .feature-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .fi-dot {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--tint);
+    box-shadow: 0 0 12px -2px var(--tint);
+  }
+  .fi-text h3 { font-size: 1rem; margin: 0 0 0.3rem; color: var(--text); }
+  .fi-text p  { margin: 0; font-size: 0.9rem; }
+
+  /* ── Gallery ────────────────────────────────────────────────── */
+  .gallery-featured {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap);
+    margin-bottom: var(--gap);
+  }
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+  }
+  @media (max-width: 860px) {
+    .gallery-featured { grid-template-columns: 1fr; }
+    .gallery-strip    { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .gallery-strip { grid-template-columns: 1fr; }
+  }
+
+  .shot {
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-night);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .shot-lg { aspect-ratio: 16 / 9; }
+  .shot:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+
+  .shot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 70% 0%, var(--g, rgba(127,214,196,0.15)), transparent 60%);
+  }
+  .shot-dew     { --g: rgba(127,214,196,0.20); }
+  .shot-stone   { --g: rgba(174,186,198,0.16); }
+  .shot-moss    { --g: rgba(143,185,107,0.18); }
+  .shot-sun     { --g: rgba(232,198,104,0.18); }
+  .shot-tidal   { --g: rgba(143,182,232,0.20); }
+  .shot-eclipse { --g: rgba(176,143,224,0.20); }
+
+  /* 直接放 <img> 進 shot 時的樣式 */
+  .shot :global(.shot-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    position: relative;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    background: linear-gradient(transparent, rgba(10,15,26,0.88));
+    width: 100%;
+  }
+
+  /* ── Feature summary: 2-col, border-left ───────────────────── */
+  .mini {
+    padding: 0.9rem 1.1rem;
+    border-left: 2px solid var(--border);
+    transition: border-color 0.2s ease;
+  }
+  .mini:hover { border-color: var(--border-glow); }
+  .mini h3 { font-size: 0.97rem; margin: 0 0 0.3rem; color: var(--dew); }
+  .mini p  { margin: 0; font-size: 0.88rem; }
+
+  .install pre { margin: 0.6rem 0; }
+
+  /* ── End CTA — no card wrapping ────────────────────────────── */
+  .endcta {
+    text-align: center;
+    padding-block: clamp(1rem, 4vw, 2rem);
+  }
+  .endcta h2 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    background: linear-gradient(120deg, var(--text) 20%, var(--dew) 60%, var(--moon));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+    margin-top: 1.4rem;
+  }
+</style>

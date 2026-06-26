@@ -1,0 +1,217 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PhenomenonGrid from '../components/PhenomenonGrid.astro';
+import FacilityCards from '../components/FacilityCards.astro';
+import ExpeditionCards from '../components/ExpeditionCards.astro';
+import GameplayLoop from '../components/GameplayLoop.astro';
+import Callout from '../components/Callout.astro';
+import FeatureTabs from '../components/react/FeatureTabs.tsx';
+import CommandPalette from '../components/react/CommandPalette.tsx';
+import { toolGroups, radianceFlow, radianceFlowEn, bosses, playerCommands } from '../data/lycohism';
+
+const description =
+  'Lycohism features: natural phenomena, tools, three facilities, solar/lunar radiance network, four expedition worlds, bosses, tuning path, and player commands.';
+---
+<Layout title="功能總覽 / Features" description={description}>
+  <section class="section container intro">
+    <p class="eyebrow">Features</p>
+    <h1>
+      <span class="lang-zh">功能總覽</span>
+      <span class="lang-en">Features</span>
+    </h1>
+    <p class="lead">
+      <span class="lang-zh">
+        Lycohism 是純伺服器端的生存擴充：不裝客戶端模組，就在原版生存上疊一層
+        「自然魔法 / 生活工具 / 基地成長 / 探索推進」。以下是目前做出來的東西，玩家與服主都看得懂。
+      </span>
+      <span class="lang-en">
+        Lycohism is a server-side-only survival expansion — no client mod required. It layers
+        natural magic, life tools, base growth, and exploration progression on top of vanilla survival.
+        Here is what exists so far, readable by both players and server admins.
+      </span>
+    </p>
+  </section>
+
+  <!-- 自然現象 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Phenomena">
+      <span slot="title"><span class="lang-zh">自然現象</span><span class="lang-en">Natural Phenomena</span></span>
+      <p>
+        <span class="lang-zh">會回應時間、天氣、月相、地點的掉落物。破壞對應方塊、當下環境條件成立，就有機率掉。</span>
+        <span class="lang-en">Drops that respond to time of day, weather, moon phase, and location. Break the right block under the right conditions for a chance to collect.</span>
+      </p>
+    </SectionHeading>
+    <PhenomenonGrid />
+  </section>
+
+  <!-- 生活工具（React 分頁島嶼）-->
+  <section class="section container">
+    <SectionHeading eyebrow="Tools">
+      <span slot="title"><span class="lang-zh">生活工具</span><span class="lang-en">Life Tools</span></span>
+      <p>
+        <span class="lang-zh">多數在設施 GUI 裡用素材製作；右鍵啟動，只認主手。按分組切換查看。</span>
+        <span class="lang-en">Most are crafted in facility GUIs using materials; right-click to activate, main hand only. Switch tabs to browse by category.</span>
+      </p>
+    </SectionHeading>
+    <FeatureTabs groups={toolGroups} client:visible />
+  </section>
+
+  <!-- 三大設施 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Facilities">
+      <span slot="title"><span class="lang-zh">三大設施</span><span class="lang-en">Three Facilities</span></span>
+      <p>
+        <span class="lang-zh">工房、書房、溫室，每位玩家獨立等級。修好是 Lv1，逐步升級到 Lv3。</span>
+        <span class="lang-en">Workshop, Study, Greenhouse — each player has independent levels. Repaired = Lv1; upgrade progressively to Lv3.</span>
+      </p>
+    </SectionHeading>
+    <FacilityCards />
+  </section>
+
+  <!-- 輝能系統 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Radiance">
+      <span slot="title"><span class="lang-zh">輝能系統（日與月）</span><span class="lang-en">Radiance System (Sun &amp; Moon)</span></span>
+      <p>
+        <span class="lang-zh">白天蓄日輝、晚上蓄月輝；模型刻意單純。</span>
+        <span class="lang-en">Solar Radiance by day, Lunar by night. The model is intentionally simple.</span>
+      </p>
+    </SectionHeading>
+    <div class="lang-zh"><GameplayLoop steps={radianceFlow} /></div>
+    <div class="lang-en"><GameplayLoop steps={radianceFlowEn} /></div>
+  </section>
+
+  <!-- 遠征世界 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Expeditions">
+      <span slot="title"><span class="lang-zh">遠征世界</span><span class="lang-en">Expedition Worlds</span></span>
+      <p>
+        <span class="lang-zh">各自獨立且持久的世界，第一次進入才建立。遠征不洗主世界進度，是讓你帶素材回來。</span>
+        <span class="lang-en">Independent, persistent worlds generated only when first entered. Expeditions do not reset overworld progress — they exist to bring materials back.</span>
+      </p>
+    </SectionHeading>
+    <ExpeditionCards />
+  </section>
+
+  <!-- BOSS -->
+  <section class="section container">
+    <SectionHeading eyebrow="Bosses">
+      <span slot="title"><span class="lang-zh">BOSS 與小王</span><span class="lang-en">Bosses</span></span>
+    </SectionHeading>
+    <div class="grid grid-2">
+      {bosses.map((b) => (
+        <article class="card boss" data-reveal>
+          <div class="bh">
+            <h3>
+              <span class="lang-zh">{b.name}</span>
+              <span class="lang-en">{b.nameEn}</span>
+            </h3>
+            <span class="role">
+              <span class="lang-zh">{b.role}</span>
+              <span class="lang-en">{b.roleEn}</span>
+            </span>
+          </div>
+          <p>
+            <span class="lang-zh">{b.body}</span>
+            <span class="lang-en">{b.bodyEn}</span>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 調律之路 -->
+  <section class="section container">
+    <Callout tone="eclipse">
+      <span slot="title"><span class="lang-zh">調律之路</span><span class="lang-en">Tuning Path</span></span>
+      <p>
+        <span class="lang-zh">
+          一條會跟原版 advancement 對映的進度線。第一個未完成的章節就是你現在的目標並給提示，
+          後面先藏起來——它不會把後面全部攤開給你看，留一點探索的空間。
+        </span>
+        <span class="lang-en">
+          A progression line that mirrors the vanilla advancement screen. The first incomplete chapter is your current goal with a hint;
+          the rest stays hidden — leaving some room for discovery.
+        </span>
+      </p>
+    </Callout>
+  </section>
+
+  <!-- 世界生成結構 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Worldgen">
+      <span slot="title"><span class="lang-zh">世界生成結構</span><span class="lang-en">Worldgen Structures</span></span>
+      <p>
+        <span class="lang-zh">新生成的區塊（主世界 / 遠征）會偶爾長出 Lycohism 地標，各附寶箱獎勵。</span>
+        <span class="lang-en">Newly generated chunks (overworld / expedition) may spawn Lycohism landmarks, each with a chest reward.</span>
+      </p>
+    </SectionHeading>
+    <div class="grid grid-3">
+      <article class="mini" data-reveal>
+        <h3><span class="lang-zh">主世界</span><span class="lang-en">Overworld</span></h3>
+        <p>
+          <span class="lang-zh">苔生調律壇、露語井、風痕石環、封印祠。</span>
+          <span class="lang-en">Mossy Tuning Altar, Dew Well, Wind-mark Stone Ring, Seal Shrine.</span>
+        </p>
+      </article>
+      <article class="mini" data-reveal>
+        <h3><span class="lang-zh">遠征</span><span class="lang-en">Expeditions</span></h3>
+        <p>
+          <span class="lang-zh">雨後地窖、月晷／日晷（自然生成會直接產能）、潮汐神殿。</span>
+          <span class="lang-en">Rainfall Cellar, Lunar/Solar Gnomon (naturally generated ones generate energy), Tidal Temple.</span>
+        </p>
+      </article>
+      <article class="mini" data-reveal>
+        <h3><span class="lang-zh">地獄</span><span class="lang-en">Nether</span></h3>
+        <p>
+          <span class="lang-zh">輝脈晶礦脈（金紋黑石）、地獄廢址（焰輝提煉入口）。</span>
+          <span class="lang-en">Radiance Vein Crystal ore (gilded blackstone), Nether Ruin (Flame Radiance refining entry).</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 指令（React 搜尋島嶼）-->
+  <section class="section container">
+    <SectionHeading eyebrow="Commands">
+      <span slot="title"><span class="lang-zh">玩家指令</span><span class="lang-en">Player Commands</span></span>
+      <p>
+        <span class="lang-zh">核心指令 <code>/lycohism</code>（別名 <code>/lyco</code>）。管理員指令見 repo 文件。</span>
+        <span class="lang-en">Core command <code>/lycohism</code> (alias <code>/lyco</code>). Admin commands: see repo docs.</span>
+      </p>
+    </SectionHeading>
+    <CommandPalette commands={playerCommands} client:visible />
+  </section>
+</Layout>
+
+<style>
+  .intro { padding-bottom: 1rem; }
+  .intro .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dew);
+    margin: 0 0 0.4rem;
+  }
+  .intro h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 0.7rem; }
+  .lead { max-width: 64ch; font-size: 1.05rem; color: var(--text-soft); }
+
+  .boss { display: flex; flex-direction: column; gap: 0.6rem; }
+  .bh { display: flex; align-items: center; gap: 0.7rem; }
+  .bh h3 { margin: 0; font-size: 1.15rem; color: var(--text); }
+  .role {
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--eclipse);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.12rem 0.6rem;
+  }
+  .boss p { margin: 0; }
+
+  .mini { padding: 1rem 1.1rem; border-left: 2px solid var(--border); }
+  .mini h3 { font-size: 0.98rem; margin: 0 0 0.35rem; color: var(--dew); }
+  .mini p { margin: 0; font-size: 0.88rem; }
+</style>

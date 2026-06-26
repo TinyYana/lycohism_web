@@ -1,0 +1,32 @@
+---
+interface Props {
+  eyebrow?: string;
+  title?: string; // 純文字標題；雙語時改用具名 slot "title"
+  align?: 'left' | 'center';
+}
+const { eyebrow, title, align = 'left' } = Astro.props;
+const hasTitleSlot = Astro.slots.has('title');
+---
+<header class:list={['heading', align]} data-reveal>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{hasTitleSlot ? <slot name="title" /> : title}</h2>
+  <slot />
+</header>
+
+<style>
+  .heading { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+  .heading.center { text-align: center; }
+  .heading.center :global(p) { margin-inline: auto; max-width: 56ch; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dew);
+    margin: 0 0 0.5rem;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    margin: 0 0 0.4rem;
+  }
+</style>

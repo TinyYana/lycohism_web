@@ -1,0 +1,55 @@
+---
+import { expeditions } from '../data/lycohism';
+const tints = ['var(--moss)', 'var(--eclipse)', 'var(--moon)', 'var(--sun)'];
+---
+<div class="grid grid-4">
+  {expeditions.map((e, i) => (
+    <article class="card exp" data-reveal style={`--tint:${tints[i % tints.length]}`}>
+      <span class="bar" aria-hidden="true"></span>
+      <h3>
+        <span class="lang-zh">{e.name}</span>
+        <span class="lang-en">{e.nameEn}</span>
+      </h3>
+      <p class="theme">
+        <span class="lang-zh">{e.theme}</span>
+        <span class="lang-en">{e.themeEn}</span>
+      </p>
+      <p class="mat">
+        <span class="mat-label">
+          <span class="lang-zh">專屬素材</span>
+          <span class="lang-en">Exclusive Material</span>
+        </span>
+        <span class="lang-zh">{e.material}</span>
+        <span class="lang-en">{e.materialEn}</span>
+      </p>
+      <p class="note">
+        <span class="lang-zh">{e.note}</span>
+        <span class="lang-en">{e.noteEn}</span>
+      </p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .exp { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 1.5rem; }
+  .bar {
+    position: absolute;
+    top: 0; left: 1.4rem; right: 1.4rem;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--tint);
+    box-shadow: 0 0 12px -2px var(--tint);
+  }
+  h3 { margin: 0; font-size: 1.08rem; color: var(--text); }
+  .theme { margin: 0; font-size: 0.82rem; color: var(--text-faint); }
+  .mat { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--text); font-weight: 600; }
+  .mat-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 400;
+    font-family: var(--mono);
+    color: var(--tint);
+    letter-spacing: 0.06em;
+  }
+  .note { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--text-soft); }
+</style>

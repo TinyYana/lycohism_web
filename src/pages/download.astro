@@ -1,0 +1,383 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site, links, licenseSummary, licenseSummaryEn, audience, audienceEn, notGuaranteed, notGuaranteedEn } from '../data/lycohism';
+
+const description =
+  'Install Lycohism on your server — a foolproof step-by-step path for total beginners and a quick path for experienced Paper admins. Requires Paper for Minecraft 26.2.';
+---
+<Layout title="下載與安裝 / Download" description={description}>
+  <section class="section container intro">
+    <p class="eyebrow">Download</p>
+    <h1>
+      <span class="lang-zh">下載與安裝</span>
+      <span class="lang-en">Download &amp; Install</span>
+    </h1>
+    <p class="lead">
+      <span class="lang-zh">
+        目前是 {site.version}。功能大致都在，每個版本都有實際進遊戲測試，
+        但還沒在長期、多人的正式 Paper 服上從頭跑過一輪。會有 bug，先說。
+      </span>
+      <span class="lang-en">
+        Currently {site.version}. Core features are in place and every release has been tested in-game,
+        but it has not been run end-to-end on a long-term, multiplayer Paper server. Bugs will happen — fair warning.
+      </span>
+    </p>
+    <a class="btn btn-primary big" href={links.releases} target="_blank" rel="noopener noreferrer">
+      <span class="lang-zh">前往 GitHub Releases 下載 ↗</span>
+      <span class="lang-en">Get it on GitHub Releases ↗</span>
+    </a>
+  </section>
+
+  <!-- 為什麼伺服主會想裝（誘因）-->
+  <section class="section container">
+    <SectionHeading eyebrow="Why run it">
+      <span slot="title"><span class="lang-zh">為什麼把它裝進你的伺服器</span><span class="lang-en">Why run it on your server</span></span>
+      <p>
+        <span class="lang-zh">如果你在經營一個原版或半原版生存服，這是它能幫你解決的事。</span>
+        <span class="lang-en">If you run a vanilla or semi-vanilla survival server, here's what it does for you.</span>
+      </p>
+    </SectionHeading>
+    <ul class="why-list" role="list">
+      <li class="why-item" data-reveal>
+        <span class="why-dot" style="--tint:var(--moon)" aria-hidden="true"></span>
+        <div>
+          <h3><span class="lang-zh">玩家端零安裝</span><span class="lang-en">Nothing for players to install</span></h3>
+          <p>
+            <span class="lang-zh">純伺服器外掛，不用模組、不用整合包、不用資源包。玩家拿原版客戶端直接連進來就能玩——你少掉一整批「包裝不上」的客服。</span>
+            <span class="lang-en">Server-side only — no mods, no modpack, no resource pack. Players join with a stock vanilla client and it just works, so you skip the entire "my pack won't load" support queue.</span>
+          </p>
+        </div>
+      </li>
+      <li class="why-item" data-reveal>
+        <span class="why-dot" style="--tint:var(--dew)" aria-hidden="true"></span>
+        <div>
+          <h3><span class="lang-zh">幫原版服留住人</span><span class="lang-en">Gives players a reason to come back</span></h3>
+          <p>
+            <span class="lang-zh">它給生存一條會自己提示下一步的長期目標線（調律之路），玩家上線有事做、會想回來。想做半原版 SMP 又怕沒內容留不住人的，這塊補得剛好。</span>
+            <span class="lang-en">It layers a long-term goal line (the Tuning Path) that points players to their next step, so there's always something to log in for. Ideal if you want a semi-vanilla SMP but worry there isn't enough to retain people.</span>
+          </p>
+        </div>
+      </li>
+      <li class="why-item" data-reveal>
+        <span class="why-dot" style="--tint:var(--moss)" aria-hidden="true"></span>
+        <div>
+          <h3><span class="lang-zh">各玩各的，也能一起玩</span><span class="lang-en">Solo progression, optional co-op</span></h3>
+          <p>
+            <span class="lang-zh">每位玩家獨立設施與進度，輝能核心可選擇分享。小型社群服合作共享，或單純各自推進，都行。</span>
+            <span class="lang-en">Each player has independent facilities and progression, and the Radiance Nexus can be shared. Works for small communities that want to co-op, or for everyone to just do their own thing.</span>
+          </p>
+        </div>
+      </li>
+      <li class="why-item" data-reveal>
+        <span class="why-dot" style="--tint:var(--sun)" aria-hidden="true"></span>
+        <div>
+          <h3><span class="lang-zh">你改得動</span><span class="lang-en">You can tune it</span></h3>
+          <p>
+            <span class="lang-zh">現象、工具、配方都是 YAML 資料驅動，語言檔可改，<code>/lyco reload</code> 即時生效、不必重啟。能照你的服去調。</span>
+            <span class="lang-en">Phenomena, tools, and recipes are YAML data-driven, language files are editable, and <code>/lyco reload</code> applies changes live without a restart. Tune it to fit your server.</span>
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 安裝方式：選你的路線 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Install">
+      <span slot="title"><span class="lang-zh">安裝方式</span><span class="lang-en">How to install</span></span>
+      <p>
+        <span class="lang-zh">先確認你需要的是 <strong>Paper（Minecraft 26.2）</strong> 伺服器。下面挑一條符合你的路線走。</span>
+        <span class="lang-en">You'll need a <strong>Paper server for Minecraft 26.2</strong>. Pick the path that matches you.</span>
+      </p>
+    </SectionHeading>
+
+    <!-- Path A：完全新手 -->
+    <article class="path" data-reveal>
+      <header class="path-head">
+        <span class="path-tag tag-new">A</span>
+        <div>
+          <h3><span class="lang-zh">我從來沒架過伺服器</span><span class="lang-en">I've never run a server</span></h3>
+          <p class="path-sub">
+            <span class="lang-zh">給完全新手 · 在自己的電腦上開</span>
+            <span class="lang-en">For total beginners · run it on your own PC</span>
+          </p>
+        </div>
+      </header>
+
+      <p class="path-intro">
+        <span class="lang-zh">
+          先講清楚你要做什麼：你要在自己的電腦上開一台「伺服器」（一個讓大家連進來的 Minecraft 程式），
+          把 Lycohism 這個「插件」（加在伺服器上的功能）放進去，然後連進去玩。
+          全部都是官方、免費的東西，照順序做就好：
+        </span>
+        <span class="lang-en">
+          First, what you're about to do: on your own computer you'll start a "server" (a Minecraft program others connect to),
+          put the Lycohism "plugin" (an add-on for the server) into it, then join. Everything below is official and free —
+          just go in order:
+        </span>
+      </p>
+
+      <ol class="steps-num">
+        <li>
+          <span class="lang-zh"><strong>裝 Java。</strong>伺服器要靠 Java 才能跑。到 Java 官方下載頁 <a href="https://www.oracle.com/tw/java/technologies/downloads/" target="_blank" rel="noopener noreferrer">oracle.com</a>，依你的作業系統下載並安裝目前版本（Java 21 LTS 或更新）。</span>
+          <span class="lang-en"><strong>Install Java.</strong> The server needs Java to run. Download it from Oracle's official page <a href="https://www.oracle.com/java/technologies/downloads/" target="_blank" rel="noopener noreferrer">oracle.com</a> (Java 21 LTS or newer) and install the build for your OS.</span>
+        </li>
+        <li>
+          <span class="lang-zh"><strong>下載 Paper。</strong>到官方網站 <a href="https://papermc.io/downloads/paper" target="_blank" rel="noopener noreferrer">papermc.io</a>，選 <strong>Minecraft 26.2</strong> 的版本，下載那個 <code>paper-26.2-xxx.jar</code>。（Paper 是一種能裝插件的伺服器，Lycohism 需要它。）</span>
+          <span class="lang-en"><strong>Download Paper.</strong> On the official site <a href="https://papermc.io/downloads/paper" target="_blank" rel="noopener noreferrer">papermc.io</a>, pick the <strong>Minecraft 26.2</strong> build and download the <code>paper-26.2-xxx.jar</code>. (Paper is a server type that can run plugins, which Lycohism needs.)</span>
+        </li>
+        <li>
+          <span class="lang-zh">在桌面新建一個空資料夾（例如取名 <code>mc-server</code>），把剛下載的 <code>paper-...jar</code> 放進去。</span>
+          <span class="lang-en">Make an empty folder on your desktop (e.g. <code>mc-server</code>) and put the downloaded <code>paper-...jar</code> inside it.</span>
+        </li>
+        <li>
+          <span class="lang-zh">在那個資料夾裡建一個純文字檔啟動它。Windows 建 <code>start.bat</code>，Mac/Linux 建 <code>start.sh</code>，內容貼下面那行（把檔名換成你實際下載的）。雙擊（Windows）或在終端機執行它。第一次會跳出 <code>eula.txt</code> 沒同意而停掉，這是正常的。</span>
+          <span class="lang-en">In that folder, create a plain-text launcher: <code>start.bat</code> on Windows, <code>start.sh</code> on Mac/Linux, containing the line below (swap in your actual filename). Double-click it (Windows) or run it in a terminal. The first run stops because <code>eula.txt</code> isn't accepted — that's expected.</span>
+        </li>
+        <li>
+          <span class="lang-zh">用記事本打開同資料夾裡新出現的 <code>eula.txt</code>，把 <code>eula=false</code> 改成 <code>eula=true</code>，存檔。（這是同意 Minecraft 的使用條款。）</span>
+          <span class="lang-en">Open the newly created <code>eula.txt</code> in that folder, change <code>eula=false</code> to <code>eula=true</code>, and save. (This accepts Minecraft's EULA.)</span>
+        </li>
+        <li>
+          <span class="lang-zh">再次執行啟動檔。這次伺服器會真的開起來，資料夾裡會出現一個 <code>plugins</code> 資料夾。看到 <code>Done</code> 字樣後，在視窗輸入 <code>stop</code> 把它關掉。</span>
+          <span class="lang-en">Run the launcher again. This time the server starts and a <code>plugins</code> folder appears. Once you see <code>Done</code>, type <code>stop</code> in the window to shut it down.</span>
+        </li>
+        <li>
+          <span class="lang-zh">到 <a href={links.releases} target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下載最新的 <code>lycohism-xxx.jar</code>，把它放進剛剛那個 <code>plugins</code> 資料夾。</span>
+          <span class="lang-en">From <a href={links.releases} target="_blank" rel="noopener noreferrer">GitHub Releases</a>, download the latest <code>lycohism-xxx.jar</code> and drop it into that <code>plugins</code> folder.</span>
+        </li>
+        <li>
+          <span class="lang-zh">再執行一次啟動檔，伺服器會載入 Lycohism。打開 Minecraft（原版就好，不用裝任何東西），「多人遊戲」→「直接連線」，輸入 <code>localhost</code> 連進去。（要和朋友一起玩需要額外的連線設定，先自己進去確認沒問題即可。）</span>
+          <span class="lang-en">Run the launcher once more; the server loads Lycohism. Open Minecraft (plain vanilla, nothing to install) → Multiplayer → Direct Connect, enter <code>localhost</code>, and join. (Playing with friends needs extra networking setup — first just confirm it works for you.)</span>
+        </li>
+        <li>
+          <span class="lang-zh">進到遊戲後先做這個：<strong>潛行 + 空手 + 右鍵點工作台</strong>，會打開工房。看到了就代表插件正常運作。接著照 <a href="/tutorial">玩法教學</a> 走。</span>
+          <span class="lang-en">Once in-game, do this first: <strong>Sneak + empty hand + right-click a crafting table</strong> to open the Workshop. If it opens, the plugin is working. Then follow the <a href="/tutorial">Tutorial</a>.</span>
+        </li>
+      </ol>
+
+      <p class="path-cmd">
+        <span class="lang-zh">第 4 步那行：</span>
+        <span class="lang-en">The line for step 4:</span>
+      </p>
+      <pre><code>java -Xms2G -Xmx2G -jar paper-26.2-xxx.jar --nogui</code></pre>
+
+      <p class="path-note">
+        <span class="lang-zh">卡住的話，多半是：版本沒對上（要 Paper 26.2）、忘了把 <code>eula.txt</code> 改成 <code>true</code>、或 jar 沒放進 <code>plugins</code> 資料夾。如果啟動時說 Java 版本太舊，就照訊息裝它指定的那個版本。</span>
+        <span class="lang-en">If you're stuck, it's usually: a version mismatch (must be Paper 26.2), forgetting to set <code>eula.txt</code> to <code>true</code>, or the jar not being in the <code>plugins</code> folder. If startup says your Java is too old, install the version it names.</span>
+      </p>
+    </article>
+
+    <!-- Path B：有經驗的伺服主 -->
+    <article class="path" data-reveal>
+      <header class="path-head">
+        <span class="path-tag tag-admin">B</span>
+        <div>
+          <h3><span class="lang-zh">我已經有 Paper 伺服器</span><span class="lang-en">I already run a Paper server</span></h3>
+          <p class="path-sub">
+            <span class="lang-zh">給伺服主</span>
+            <span class="lang-en">For server admins</span>
+          </p>
+        </div>
+      </header>
+
+      <ol class="steps-num">
+        <li>
+          <span class="lang-zh">確認伺服器是 <strong>Paper（Minecraft 26.2</strong>，對應 plugin.yml 的 <code>api-version: 26.2</code>）。</span>
+          <span class="lang-en">Confirm your server is <strong>Paper for Minecraft 26.2</strong> (matching <code>api-version: 26.2</code> in plugin.yml).</span>
+        </li>
+        <li>
+          <span class="lang-zh">從 Releases 抓 <code>lycohism-&lt;version&gt;.jar</code>，丟進 <code>plugins/</code>。</span>
+          <span class="lang-en">Grab <code>lycohism-&lt;version&gt;.jar</code> from Releases and drop it into <code>plugins/</code>.</span>
+        </li>
+        <li>
+          <span class="lang-zh">重啟伺服器（首次安裝直接啟動即可）。</span>
+          <span class="lang-en">Restart the server (or just start it for a fresh install).</span>
+        </li>
+        <li>
+          <span class="lang-zh"><code>/lyco version</code> 確認載入；玩家用 <code>/lyco help</code>。管理子指令需要 <code>lycohism.admin</code>（預設 OP）。</span>
+          <span class="lang-en">Run <code>/lyco version</code> to confirm it loaded; players use <code>/lyco help</code>. Admin subcommands require <code>lycohism.admin</code> (default OP).</span>
+        </li>
+        <li>
+          <span class="lang-zh">語言：<code>config.yml</code> 的 <code>language</code>（<code>auto｜zh｜en</code>），auto 跟隨伺服器系統地區。改 <code>lang_zh.yml</code> / <code>lang_en.yml</code> 後 <code>/lyco reload</code>。</span>
+          <span class="lang-en">Language: <code>config.yml</code> → <code>language</code> (<code>auto｜zh｜en</code>); auto follows the host's system locale. Edit <code>lang_zh.yml</code> / <code>lang_en.yml</code>, then <code>/lyco reload</code>.</span>
+        </li>
+      </ol>
+
+      <details class="build">
+        <summary>
+          <span class="lang-zh">想自己從原始碼 build？</span>
+          <span class="lang-en">Prefer to build from source?</span>
+        </summary>
+        <p>
+          <span class="lang-zh">需要 JDK 與網路（首次會抓 Paper API）。產物在 <code>build/libs/lycohism-&lt;version&gt;.jar</code>。</span>
+          <span class="lang-en">Needs a JDK and network access (first build fetches the Paper API). Output lands at <code>build/libs/lycohism-&lt;version&gt;.jar</code>.</span>
+        </p>
+        <pre><code>./gradlew.bat build   # Windows
+./gradlew build       # macOS / Linux</code></pre>
+      </details>
+    </article>
+  </section>
+
+  <!-- 授權 -->
+  <section class="section container">
+    <SectionHeading eyebrow="License">
+      <span slot="title"><span class="lang-zh">授權摘要</span><span class="lang-en">License Summary</span></span>
+    </SectionHeading>
+    <div class="card license" data-reveal>
+      <p>
+        <span class="lang-zh">{licenseSummary}</span>
+        <span class="lang-en">{licenseSummaryEn}</span>
+      </p>
+      <p class="small muted">
+        <span class="lang-zh">完整條款見 repo 內的 <code>LICENSE</code>（TYUSL v1.0）。</span>
+        <span class="lang-en">Full terms in <code>LICENSE</code> inside the repo (TYUSL v1.0).</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 適合誰 / 目前不保證 -->
+  <section class="section container">
+    <div class="grid grid-2">
+      <div class="card list-card good" data-reveal>
+        <h3>
+          <span class="lang-zh">適合誰</span>
+          <span class="lang-en">Who it's for</span>
+        </h3>
+        <ul>
+          {audience.map((a, i) => (
+            <li>
+              <span class="lang-zh">{a}</span>
+              <span class="lang-en">{audienceEn[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card list-card warn" data-reveal>
+        <h3>
+          <span class="lang-zh">目前不保證</span>
+          <span class="lang-en">Not guaranteed yet</span>
+        </h3>
+        <ul>
+          {notGuaranteed.map((n, i) => (
+            <li>
+              <span class="lang-zh">{n}</span>
+              <span class="lang-en">{notGuaranteedEn[i]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro { padding-bottom: 1rem; }
+  .intro .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dew);
+    margin: 0 0 0.4rem;
+  }
+  .intro h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 0.7rem; }
+  .lead { max-width: 64ch; font-size: 1.05rem; color: var(--text-soft); }
+  .big { display: inline-block; margin-top: 1.4rem; padding: 0.85rem 1.6rem; font-size: 1rem; }
+
+  /* 誘因：輕量 dot + 文字列表，不做卡片 */
+  .why-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.4rem, 3vw, 2.4rem) clamp(2rem, 5vw, 3.5rem);
+  }
+  @media (max-width: 640px) { .why-list { grid-template-columns: 1fr; } }
+  .why-item { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .why-dot {
+    flex-shrink: 0; margin-top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 3px;
+    background: var(--tint); box-shadow: 0 0 12px -2px var(--tint);
+  }
+  .why-item h3 { font-size: 1.02rem; margin: 0 0 0.35rem; color: var(--text); }
+  .why-item p { margin: 0; font-size: 0.92rem; }
+
+  /* 安裝路線 */
+  .path {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: clamp(1.3rem, 4vw, 2rem);
+    margin-bottom: var(--gap);
+  }
+  .path-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.1rem; }
+  .path-tag {
+    flex-shrink: 0;
+    width: 2.2rem; height: 2.2rem;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
+    color: var(--bg-night);
+  }
+  .tag-new { background: var(--dew); }
+  .tag-admin { background: var(--sun); }
+  .path-head h3 { margin: 0; font-size: 1.2rem; color: var(--text); }
+  .path-sub { margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--text-faint); font-family: var(--mono); }
+  .path-intro { color: var(--text-soft); font-size: 0.95rem; margin: 0 0 1.1rem; }
+
+  .steps-num {
+    margin: 0; padding: 0; list-style: none;
+    counter-reset: step;
+    display: flex; flex-direction: column; gap: 0.85rem;
+  }
+  .steps-num li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.4rem;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .steps-num li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 1.7rem; height: 1.7rem;
+    display: grid; place-items: center;
+    border: 1px solid var(--border-glow);
+    border-radius: 50%;
+    font-family: var(--mono); font-size: 0.82rem; font-weight: 700;
+    color: var(--dew);
+  }
+  .steps-num strong { color: var(--text); }
+  .path-cmd {
+    margin: 1.1rem 0 0.3rem;
+    font-size: 0.85rem;
+    color: var(--text-faint);
+  }
+  .path-note {
+    margin: 1.1rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-faint);
+    border-left: 2px solid var(--sun);
+    padding-left: 0.8rem;
+  }
+
+  .build { margin-top: 1.2rem; }
+  .build summary {
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: var(--dew);
+    font-weight: 600;
+  }
+  .build p { margin: 0.7rem 0 0.5rem; font-size: 0.9rem; color: var(--text-soft); }
+
+  .license p { margin: 0 0 0.6rem; }
+  .license p:last-child { margin-bottom: 0; }
+
+  .list-card h3 { font-size: 1.05rem; margin: 0 0 0.8rem; color: var(--text); }
+  .list-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .list-card li { font-size: 0.92rem; color: var(--text-soft); padding-left: 1.3rem; position: relative; }
+  .list-card li::before { position: absolute; left: 0; top: 0; }
+  .good li::before { content: '✓'; color: var(--moss); }
+  .warn li::before { content: '!'; color: var(--sun); font-weight: 700; }
+</style>

@@ -1,0 +1,44 @@
+---
+// 通用賣點卡。icon 對應一個色調，畫成方塊感的小圖示（不使用任何 MC 素材）。
+interface Props {
+  title: string;
+  body: string;
+  icon?: string;
+}
+const { title, body, icon = 'dew' } = Astro.props;
+const tints: Record<string, string> = {
+  server: 'var(--moon)',
+  dew: 'var(--dew)',
+  tools: 'var(--moss)',
+  radiance: 'var(--sun)',
+};
+const tint = tints[icon] ?? 'var(--dew)';
+---
+<article class="card fc" data-reveal style={`--tint:${tint}`}>
+  <span class="glyph" aria-hidden="true"></span>
+  <h3>{title}</h3>
+  <p>{body}</p>
+</article>
+
+<style>
+  .fc { display: flex; flex-direction: column; gap: 0.65rem; }
+  .glyph {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tint) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tint) 45%, transparent);
+    box-shadow: 0 0 18px -8px var(--tint);
+    position: relative;
+  }
+  .glyph::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border-radius: 3px;
+    background: var(--tint);
+    opacity: 0.85;
+  }
+  h3 { font-size: 1.08rem; margin: 0; color: var(--text); }
+  p { margin: 0; font-size: 0.93rem; }
+</style>

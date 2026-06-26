@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Callout from '../components/Callout.astro';
+import TutorialChecklist from '../components/react/TutorialChecklist.tsx';
+import { tutorialSteps, tutorialGotchas } from '../data/lycohism';
+
+const description =
+  'Lycohism tutorial — just play vanilla: from Morning Dew to Workshop, tools, radiance, automation, expeditions, and boss fights. Includes the most common sticking points.';
+---
+<Layout title="玩法教學 / Tutorial" description={description}>
+  <section class="section container intro">
+    <p class="eyebrow">Tutorial</p>
+    <h1>
+      <span class="lang-zh">玩法教學</span>
+      <span class="lang-en">Tutorial</span>
+    </h1>
+    <p class="lead">
+      <span class="lang-zh">
+        照原版生存玩就好，Lycohism 的東西會自己浮出來。下面大概照你會遇到的順序走，
+        勾選清單會記住你的進度（存在本機瀏覽器）。
+      </span>
+      <span class="lang-en">
+        Just play vanilla — Lycohism's content surfaces on its own. Steps below roughly follow the order you'll encounter them.
+        The checklist remembers your progress locally in the browser.
+      </span>
+    </p>
+  </section>
+
+  <!-- 卡住點提示先放前面，最常被需要 -->
+  <section class="section container">
+    <SectionHeading eyebrow="Stuck?">
+      <span slot="title"><span class="lang-zh">卡住了？先看這裡</span><span class="lang-en">Common Sticking Points</span></span>
+      <p>
+        <span class="lang-zh">這些是最多人卡住的地方。大部分問題都是同一個手勢沒記住。</span>
+        <span class="lang-en">These are where most players get stuck. Most issues come down to one forgotten gesture.</span>
+      </p>
+    </SectionHeading>
+    <div class="grid grid-2">
+      {tutorialGotchas.map((g) => (
+        <article class="gotcha" data-reveal>
+          <p class="problem">
+            <span aria-hidden="true">✕</span>
+            <span class="lang-zh">{g.problem}</span>
+            <span class="lang-en">{g.problemEn}</span>
+          </p>
+          <p class="fix">
+            <span aria-hidden="true">→</span>
+            <span class="lang-zh">{g.fix}</span>
+            <span class="lang-en">{g.fixEn}</span>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 最關鍵手勢 -->
+  <section class="section container">
+    <Callout tone="dew">
+      <span slot="title"><span class="lang-zh">記住這個手勢</span><span class="lang-en">Remember This Gesture</span></span>
+      <span slot="kbd"><span class="lang-zh">潛行 + 空手 + 右鍵</span><span class="lang-en">Sneak + Empty Hand + Right-click</span></span>
+      <p>
+        <span class="lang-zh">工房 → 工作台、書房 → 書架、溫室 → 花盆。空手是故意的，不然每次放方塊都會誤開選單。</span>
+        <span class="lang-en">Workshop → Crafting Table, Study → Bookshelf, Greenhouse → Flower Pot. Empty hand is intentional — otherwise placing blocks would accidentally open the menu.</span>
+      </p>
+    </Callout>
+  </section>
+
+  <!-- 步驟清單（React 勾選島嶼）-->
+  <section class="section container">
+    <SectionHeading eyebrow="Steps">
+      <span slot="title"><span class="lang-zh">第一次玩，照順序走</span><span class="lang-en">First Playthrough Steps</span></span>
+      <p>
+        <span class="lang-zh">不用全部記住，撞到再回來看。卡住通常不是你的問題，是 ALPHA 還沒調好。</span>
+        <span class="lang-en">You don't need to memorize these — come back when you hit a wall. If stuck, it's usually not your fault; this is still ALPHA.</span>
+      </p>
+    </SectionHeading>
+    <TutorialChecklist steps={tutorialSteps} client:visible />
+  </section>
+</Layout>
+
+<style>
+  .intro { padding-bottom: 1rem; }
+  .intro .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dew);
+    margin: 0 0 0.4rem;
+  }
+  .intro h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 0.7rem; }
+  .lead { max-width: 64ch; font-size: 1.05rem; color: var(--text-soft); }
+
+  .gotcha {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .problem, .fix { margin: 0; display: flex; gap: 0.5rem; font-size: 0.92rem; }
+  .problem { color: var(--text); font-weight: 600; }
+  .problem > span:first-child { color: var(--sun); }
+  .fix { color: var(--text-soft); }
+  .fix > span:first-child { color: var(--dew); font-weight: 700; }
+</style>

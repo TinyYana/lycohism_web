@@ -1,0 +1,43 @@
+.wrap { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tab {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.tab:hover { color: var(--text); border-color: var(--border-glow); }
+.activeTab {
+  color: #eafff8;
+  border-color: var(--border-glow);
+  background: linear-gradient(135deg, rgba(127, 214, 196, 0.22), rgba(143, 182, 232, 0.16));
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 600px) {
+  .panel { grid-template-columns: 1fr; }
+}
+
+.item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+.name { margin: 0 0 0.35rem; font-size: 1rem; color: var(--text); }
+.body { margin: 0; font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; }

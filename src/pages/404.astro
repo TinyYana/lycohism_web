@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links } from '../data/lycohism';
+---
+<Layout title="404" description="Page not found / 找不到頁面">
+  <section class="section container nf">
+    <p class="code">404</p>
+    <h1>
+      <span class="lang-zh">這裡沒有東西</span>
+      <span class="lang-en">Nothing here</span>
+    </h1>
+    <p class="lead">
+      <span class="lang-zh">頁面不存在，或被搬走了。回首頁看看吧。</span>
+      <span class="lang-en">This page doesn't exist, or moved. Head back to the start.</span>
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/">
+        <span class="lang-zh">回首頁</span>
+        <span class="lang-en">Home</span>
+      </a>
+      <a class="btn" href="/features">
+        <span class="lang-zh">功能總覽</span>
+        <span class="lang-en">Features</span>
+      </a>
+      <a class="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf { text-align: center; padding-block: clamp(3rem, 10vw, 6rem); }
+  .code {
+    font-family: var(--mono);
+    font-size: clamp(3rem, 12vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+    background: linear-gradient(120deg, var(--dew), var(--moon));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nf h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0.6rem 0 0.4rem; }
+  .lead { color: var(--text-soft); max-width: 44ch; margin: 0 auto; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 1.6rem; }
+</style>
